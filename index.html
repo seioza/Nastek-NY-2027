@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080b" />
+  <title>Китя, с Новым годом! — 12 ароматов</title>
+  <meta name="description" content="Новогодний подарок для Китя: двенадцать ароматов, спрятанных за дверцами. Зима, золото и немного кота." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080b'/%3E%3Cpath d='M32 7 L38 26 L57 32 L38 38 L32 57 L26 38 L7 32 L26 26 Z' fill='%23c5a56f'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080b;
+      --bg-soft: #0c0d12;
+      --card: #101218;
+      --card-2: #14171f;
+      --line: rgba(197, 165, 111, 0.18);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --text: #f5f1eb;
+      --muted: #a7a39d;
+      --gold: #c5a56f;
+      --gold-light: #eed7a4;
+      --gold-deep: #8b6b35;
+      --ice: #a9d8e6;
+      --red: #8e2f3c;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    section[id] { scroll-margin-top: 84px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    ::selection { background: rgba(197, 165, 111, 0.3); color: #fff; }
+
+    a { color: inherit; text-decoration: none; }
+
+    button { font-family: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    img { display: block; max-width: 100%; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -8vh;
+      color: rgba(237, 244, 255, 0.75);
+      text-shadow: 0 0 12px rgba(169, 216, 230, 0.35);
+      animation: snow-fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes snow-fall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(360deg); opacity: 0; }
+    }
+
+    .shell {
+      width: min(1240px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(7, 8, 11, 0.96), rgba(7, 8, 11, 0.72));
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .brand small {
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav a { transition: color 0.25s ease; }
+
+    .nav a:hover { color: var(--gold-light); }
+
+    .snow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .snow-btn:hover { border-color: var(--gold); background: rgba(197, 165, 111, 0.08); }
+
+    .snow-btn .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: calc(100svh - 73px);
+      display: flex;
+      align-items: center;
+      padding: 64px 0 72px;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -10% -20% auto;
+      height: 80%;
+      background:
+        radial-gradient(circle at 68% 42%, rgba(197, 165, 111, 0.16), transparent 42%),
+        radial-gradient(circle at 28% 68%, rgba(142, 47, 60, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(169, 216, 230, 0.07), transparent 50%);
+      filter: blur(12px);
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .hero-text {
+      max-width: 940px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+      color: var(--gold);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(3.6rem, 8vw, 7.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+      margin-bottom: 28px;
+    }
+
+    h1 em {
+      display: block;
+      font-style: italic;
+      font-weight: 500;
+      background: linear-gradient(105deg, #f7e7c4 0%, var(--gold) 45%, #8f6d36 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 38px rgba(197, 165, 111, 0.18);
+    }
+
+    .hero-copy {
+      max-width: 520px;
+      margin: 0 auto;
+      color: #c9c3ba;
+      font-size: clamp(0.92rem, 1.15vw, 1.03rem);
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      color: #15110a;
+      background: linear-gradient(120deg, var(--gold-light), var(--gold));
+      box-shadow: 0 14px 34px rgba(197, 165, 111, 0.18);
+    }
+
+    .btn-primary:hover { box-shadow: 0 18px 44px rgba(197, 165, 111, 0.28); }
+
+    .btn-ghost {
+      color: var(--gold-light);
+      border-color: var(--line);
+      background: rgba(197, 165, 111, 0.03);
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); background: rgba(197, 165, 111, 0.08); }
+
+    /* ===== MARQUEE ===== */
+    .marquee {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(10, 11, 15, 0.55);
+      overflow: hidden;
+      padding: 13px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 34px;
+      animation: marquee 38s linear infinite;
+      color: var(--muted);
+      font-size: 0.58rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-track span:nth-child(odd) { color: var(--gold); }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTION ===== */
+    .section {
+      position: relative;
+      z-index: 2;
+      padding: 96px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 44px;
+    }
+
+    .section-head .kicker {
+      color: var(--gold);
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 5vw, 4.6rem);
+      line-height: 1;
+      letter-spacing: -0.025em;
+      margin-top: 10px;
+    }
+
+    .section-head p {
+      max-width: 330px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 300;
+      text-align: right;
+    }
+
+    /* ===== GARLAND ===== */
+    .garland {
+      position: relative;
+      height: 80px;
+      margin: -8px 0 30px;
+    }
+
+    .garland svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .garland path {
+      fill: none;
+      stroke: rgba(197, 165, 111, 0.3);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .garland .bulb {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffe4a8;
+      transform: translate(-50%, -50%);
+      box-shadow:
+        0 0 9px 2px rgba(255, 214, 143, 0.55),
+        0 0 24px rgba(255, 214, 143, 0.22);
+      animation: bulb-twinkle 3.8s ease-in-out infinite;
+    }
+
+    .garland .bulb:nth-child(3n) {
+      background: #d9edf4;
+      box-shadow:
+        0 0 9px 2px rgba(201, 232, 243, 0.5),
+        0 0 24px rgba(201, 232, 243, 0.18);
+    }
+
+    .garland .bulb:nth-child(4n) {
+      background: #f4c9c9;
+      box-shadow:
+        0 0 9px 2px rgba(244, 201, 201, 0.4),
+        0 0 24px rgba(244, 201, 201, 0.16);
+    }
+
+    .garland .bulb:nth-child(2) { animation-delay: -0.4s; }
+    .garland .bulb:nth-child(3) { animation-delay: -1.1s; }
+    .garland .bulb:nth-child(4) { animation-delay: -1.8s; }
+    .garland .bulb:nth-child(5) { animation-delay: -0.9s; }
+    .garland .bulb:nth-child(6) { animation-delay: -2.3s; }
+    .garland .bulb:nth-child(7) { animation-delay: -0.2s; }
+    .garland .bulb:nth-child(8) { animation-delay: -1.5s; }
+    .garland .bulb:nth-child(9) { animation-delay: -2.8s; }
+    .garland .bulb:nth-child(10) { animation-delay: -0.7s; }
+    .garland .bulb:nth-child(11) { animation-delay: -2s; }
+    .garland .bulb:nth-child(12) { animation-delay: -1.2s; }
+    .garland .bulb:nth-child(13) { animation-delay: -2.5s; }
+
+    @keyframes bulb-twinkle {
+      0%, 100% { opacity: 0.55; filter: brightness(0.9); }
+      50% { opacity: 1; filter: brightness(1.15); }
+    }
+
+    /* ===== GRID / DOORS ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .door-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: linear-gradient(180deg, rgba(20, 23, 31, 0.88), rgba(12, 13, 18, 0.96));
+      border: 1px solid var(--line-soft);
+      transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .door-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(197, 165, 111, 0.45);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.46);
+    }
+
+    .door-toggle {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      perspective: 1100px;
+      text-align: left;
+      outline-offset: 4px;
+    }
+
+    .door-inner {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .door-card.is-open .door-inner { transform: rotateY(180deg); }
+
+    .door-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .door-front {
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(197, 165, 111, 0.16), transparent 46%),
+        repeating-linear-gradient(135deg, rgba(197, 165, 111, 0.045) 0 1px, transparent 1px 16px),
+        linear-gradient(145deg, #0e1016, #090a0e);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .door-front::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(197, 165, 111, 0.18);
+      transition: border-color 0.4s ease;
+    }
+
+    .door-card:hover .door-front::before { border-color: rgba(197, 165, 111, 0.45); }
+
+    .door-number {
+      font-family: var(--serif);
+      font-size: clamp(4.8rem, 7.6vw, 7.4rem);
+      line-height: 0.8;
+      color: rgba(197, 165, 111, 0.92);
+      text-shadow: 0 0 36px rgba(197, 165, 111, 0.18);
+      transform: translateY(-4px);
+    }
+
+    .door-front .small-num {
+      position: absolute;
+      top: 26px;
+      left: 28px;
+      color: var(--muted);
+      font-size: 0.56rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .door-front .cat {
+      position: absolute;
+      right: 22px;
+      bottom: 20px;
+      font-size: 1.6rem;
+      opacity: 0.55;
+      transform: rotate(8deg);
+    }
+
+    .door-front .open-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 28px;
+      color: var(--gold);
+      font-size: 0.54rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .door-front::after {
+      content: "✶";
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      color: var(--gold);
+      font-size: 1rem;
+      line-height: 1;
+      opacity: 0.7;
+    }
+
+    .door-back {
+      transform: rotateY(180deg);
+      background: #0a0b0f;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .door-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.94) contrast(1.02);
+      transition: transform 0.8s ease;
+    }
+
+    .door-card:hover .door-back img { transform: scale(1.04); }
+
+    .door-back::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 8, 11, 0.66), transparent 48%);
+      pointer-events: none;
+    }
+
+    .door-back .bottle-mark {
+      display: none;
+      position: absolute;
+      inset: 0;
+      place-items: center;
+      font-size: 4.6rem;
+      color: rgba(197, 165, 111, 0.8);
+    }
+
+    .door-back.no-img img { display: none; }
+    .door-back.no-img .bottle-mark { display: grid; }
+
+    .door-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 20px 22px 22px;
+    }
+
+    .door-body h3 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 500;
+      line-height: 1.08;
+      margin-bottom: 4px;
+    }
+
+    .door-brand {
+      color: var(--muted);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .door-short {
+      color: #c9c3ba;
+      font-weight: 300;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .door-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: auto;
+      padding: 0;
+      color: var(--gold-light);
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: gap 0.25s ease, color 0.25s ease;
+      align-self: flex-start;
+    }
+
+    .door-link:hover { gap: 14px; color: #fff; }
+
+    .door-link::after { content: "→"; color: var(--gold); }
+
+    /* ===== ABOUT ===== */
+    .about {
+      position: relative;
+      z-index: 2;
+      padding: 24px 0 110px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      position: relative;
+      overflow: hidden;
+      padding: 44px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(197, 165, 111, 0.12), transparent 36%),
+        linear-gradient(145deg, #101218, #0a0b0f);
+    }
+
+    .about-card::before {
+      content: "✦";
+      position: absolute;
+      right: 32px;
+      bottom: 18px;
+      font-size: 7rem;
+      color: rgba(197, 165, 111, 0.06);
+      line-height: 1;
+    }
+
+    .about-card h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .about-card p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .about-card p + p { margin-top: 12px; }
+
+    .about-stats {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      border: 1px solid var(--line-soft);
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 30px;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(16, 18, 24, 0.55);
+    }
+
+    .stat:last-child { border-bottom: 0; }
+
+    .stat strong {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line-soft);
+      padding: 34px 0 46px;
+      background: rgba(7, 8, 11, 0.8);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner p {
+      color: var(--muted);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .footer-inner .paw { color: var(--gold); }
+
+    .footer-inner .credits {
+      display: inline-block;
+      margin-top: 7px;
+      opacity: 0.8;
+      letter-spacing: 0.08em;
+      text-transform: none;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal.is-open { opacity: 1; visibility: visible; }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 4, 6, 0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      width: min(980px, 100%);
+      max-height: min(760px, 90svh);
+      overflow: hidden;
+      border: 1px solid rgba(197, 165, 111, 0.35);
+      background: #0c0e13;
+      box-shadow: 0 50px 140px rgba(0, 0, 0, 0.75);
+      transform: translateY(18px) scale(0.985);
+      transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .modal.is-open .modal-panel { transform: translateY(0) scale(1); }
+
+    .modal-media {
+      position: relative;
+      min-height: 340px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(197, 165, 111, 0.16), transparent 52%),
+        #090a0e;
+      overflow: hidden;
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-media.no-img img { display: none; }
+
+    .modal-media .bottle-mark {
+      display: none;
+      position: absolute;
+      inset: 0;
+      place-items: center;
+      font-size: 6rem;
+      color: rgba(197, 165, 111, 0.8);
+    }
+
+    .modal-media.no-img .bottle-mark { display: grid; }
+
+    .modal-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 42px 44px 34px;
+      overflow-y: auto;
+    }
+
+    .modal-number {
+      position: absolute;
+      top: 18px;
+      right: 28px;
+      font-family: var(--serif);
+      font-size: 6rem;
+      line-height: 1;
+      color: rgba(197, 165, 111, 0.12);
+      pointer-events: none;
+    }
+
+    .modal-kicker {
+      color: var(--gold);
+      font-size: 0.58rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .modal-content h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.02;
+      margin-bottom: 6px;
+      max-width: 90%;
+    }
+
+    .modal-brand {
+      color: var(--muted);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .modal-tags span {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      color: var(--gold-light);
+      font-size: 0.56rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .modal-short {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-style: italic;
+      color: #e4ded4;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .modal-full {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    .modal-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .modal-nav button {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line-soft);
+      color: var(--gold-light);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .modal-nav button:hover { border-color: var(--gold); background: rgba(197, 165, 111, 0.08); }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line-soft);
+      background: rgba(7, 8, 11, 0.65);
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .modal-close:hover { border-color: var(--gold); transform: rotate(90deg); }
+
+    /* ===== REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1080px) {
+      .hero { min-height: auto; padding-top: 46px; }
+      .hero-copy { max-width: 620px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
+      .stat { flex-direction: column; align-items: flex-start; justify-content: center; border-bottom: 0; border-right: 1px solid var(--line-soft); }
+      .stat:last-child { border-right: 0; }
+      .stat span { text-align: left; }
+    }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 32px, 680px); }
+      .nav { display: none; }
+      .section { padding: 68px 0; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .section-head p { text-align: left; }
+      .grid { grid-template-columns: 1fr; gap: 20px; }
+      .door-toggle { aspect-ratio: 5 / 4; }
+      .door-number { font-size: 6rem; }
+      .about-card { padding: 30px 24px; }
+      .about-stats { grid-template-columns: 1fr; }
+      .stat { flex-direction: row; align-items: center; justify-content: space-between; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+      .stat span { text-align: right; }
+      .modal { padding: 12px; }
+      .modal-panel { grid-template-columns: 1fr; max-height: 92svh; overflow-y: auto; }
+      .modal-media { min-height: 240px; max-height: 300px; }
+      .modal-content { padding: 28px 24px 26px; overflow: visible; }
+      .modal-number { font-size: 4.4rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .snow { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">Китя<span>·</span>Адвент <small>2027</small></a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#doors">Окошки</a>
+        <a href="#about">О подарке</a>
+      </nav>
+      <button class="snow-btn" id="snowToggle" type="button" aria-pressed="true">
+        <span class="dot"></span> Снег
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-text">
+          <div class="eyebrow">Новогодний подарок</div>
+          <h1>Китя,<em>с Новым годом!</em></h1>
+          <p class="hero-copy">Двенадцать ароматов для тебя.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#doors">Смотреть ароматы</a>
+            <button class="btn btn-ghost" id="openAll" type="button">Открыть все</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>роза</span><span>✦</span><span>дым</span><span>✦</span><span>карамель</span><span>✦</span><span>амбра</span><span>✦</span><span>кофе</span><span>✦</span><span>иней</span><span>✦</span><span>уд</span><span>✦</span><span>ваниль</span><span>✦</span><span>вишня</span><span>✦</span>
+        <span>роза</span><span>✦</span><span>дым</span><span>✦</span><span>карамель</span><span>✦</span><span>амбра</span><span>✦</span><span>кофе</span><span>✦</span><span>иней</span><span>✦</span><span>уд</span><span>✦</span><span>ваниль</span><span>✦</span><span>вишня</span><span>✦</span>
+      </div>
+    </div>
+
+    <section class="section" id="doors">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">01—12</div>
+            <h2>Новогодний адвент</h2>
+          </div>
+          <p>Нажми на дверцу — она откроется. Внутри — флакон и история, которую можно прочитать целиком.</p>
+        </div>
+
+        <div class="garland reveal" aria-hidden="true">
+          <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+            <path d="M0 44 Q600 116 1200 44" />
+          </svg>
+          <span class="bulb" style="left: 4.1667%; top: 62.19%"></span>
+          <span class="bulb" style="left: 12.5%; top: 74.69%"></span>
+          <span class="bulb" style="left: 20.8333%; top: 85.94%"></span>
+          <span class="bulb" style="left: 29.1667%; top: 94.69%"></span>
+          <span class="bulb" style="left: 37.5%; top: 97.19%"></span>
+          <span class="bulb" style="left: 45.8333%; top: 99.69%"></span>
+          <span class="bulb" style="left: 54.1667%; top: 99.69%"></span>
+          <span class="bulb" style="left: 62.5%; top: 97.19%"></span>
+          <span class="bulb" style="left: 70.8333%; top: 94.69%"></span>
+          <span class="bulb" style="left: 79.1667%; top: 85.94%"></span>
+          <span class="bulb" style="left: 87.5%; top: 74.69%"></span>
+          <span class="bulb" style="left: 95.8333%; top: 62.19%"></span>
+        </div>
+
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="shell about-grid">
+        <div class="about-card reveal">
+          <h2>Как это устроено</h2>
+          <p>
+            Двенадцать ароматов — двенадцать историй и настроений. Собранная
+            вручную коллекция: от розы в инее до дымного уда.
+          </p>
+          <p>
+            Дверцы можно открыть в любом порядке — или сразу все. Здесь нет
+            расписания и правил, только двенадцать поводов устроить себе
+            маленький праздник.
+          </p>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat"><strong>12</strong><span>ароматов<br />и историй</span></div>
+          <div class="stat"><strong>11</strong><span>брендов<br />в коллекции</span></div>
+          <div class="stat"><strong>1</strong><span>пушистый<br />ассистент</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>
+        Все права защищены Тарасом. <span class="paw">🐾</span> (и его пушистым ассистентом)
+        <span class="credits">Фото ароматов — Fragrantica, Initio и профильные магазины.</span>
+      </p>
+      <p>Китя · Новый год · 2027</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+      <div class="modal-media" id="modalMedia">
+        <img id="modalImg" src="" alt="" />
+        <div class="bottle-mark" aria-hidden="true">✦</div>
+      </div>
+      <div class="modal-content">
+        <div class="modal-number" id="modalNumber">01</div>
+        <div class="modal-kicker">Новогодний подарок</div>
+        <h2 id="modalName">Delina</h2>
+        <div class="modal-brand" id="modalBrand">Parfums de Marly</div>
+        <div class="modal-tags" id="modalTags"></div>
+        <p class="modal-short" id="modalShort"></p>
+        <p class="modal-full" id="modalFull"></p>
+        <div class="modal-nav">
+          <button id="modalPrev" type="button" aria-label="Предыдущий аромат">←</button>
+          <button id="modalNext" type="button" aria-label="Следующий аромат">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const items = [
+      {
+        n: "01", name: "Delina", brand: "Parfums de Marly",
+        img: "img/01-delina.jpg", cat: "🐈",
+        tags: ["роза", "личи", "ваниль"],
+        short: "Роза в инее, личи и ваниль. Бальный вечер, от которого гирлянда мерцает чаще.",
+        full: "Парадный выход: розовый атлас, личи и ваниль. Аромат, который заставляет гирлянду мерцать чуть чаще, а шампанское — пузыриться чуть веселее. Для бального вечера и первого тоста."
+      },
+      {
+        n: "02", name: "Intense Cafe", brand: "Montale",
+        img: "img/02-intense-cafe.jpg", cat: "🐱",
+        tags: ["кофе", "роза", "ваниль"],
+        short: "Кофе, роза, ваниль. Уют в чашке у камина.",
+        full: "Горячий кофе с розой и ванилью. Пахнет так, будто вы уже сидите у камина, а завтра можно не вставать. Самый уютный из всех поводов налить вторую чашку."
+      },
+      {
+        n: "03", name: "Ambre Sultan", brand: "Serge Lutens",
+        img: "img/03-ambre-sultan.jpg", cat: "😺",
+        tags: ["амбра", "смолы", "травы"],
+        short: "Смолы, травы, пряности. Тепло в мороз.",
+        full: "Плотная амбра, смолы и сухие травы. Один пшик — и даже батарея под окном становится самым тёплым местом в квартире. Восточная сказка без снега, но с очень тёплым шлейфом."
+      },
+      {
+        n: "04", name: "Marfa", brand: "Memo Paris",
+        img: "img/04-marfa.jpg", cat: "🐾",
+        tags: ["тубероза", "ваниль", "цитрус"],
+        short: "Сливочная тубероза с инеем цитруса.",
+        full: "Тубероза, ваниль и цитрус. Мягкий снег, который почему-то пахнет дорогой помадой и объятиями. Для тех, кто любит, когда аромат сначала обнимает, а потом удивляет."
+      },
+      {
+        n: "05", name: "Rosendo Mateu № 5", brand: "Rosendo Mateu",
+        img: "img/05-rosendo-mateu-5.jpg", cat: "🐈‍⬛",
+        tags: ["мускус", "амбра", "цветы"],
+        short: "Пряный мускус, который обнимает и идёт следом, как кот.",
+        full: "Плотный восточный мускус с цветами и амброй. Для тех, кто хочет, чтобы шлейф шёл следом, как пушистый кот, и оставался на шарфе до самого января."
+      },
+      {
+        n: "06", name: "Cherry", brand: "Max Philip",
+        img: "img/06-max-philip-cherry.jpg", cat: "😸",
+        tags: ["вишня", "миндаль", "роза"],
+        short: "Вишня в ликёре, миндаль и роза. Без повода.",
+        full: "Вишнёвый десерт, который притворяется ароматом: сочная вишня, горький миндаль и роза. Провокация для новогоднего стола и для тех, кто уже съел все конфеты с ёлки, но не готов признаваться."
+      },
+      {
+        n: "07", name: "Cocaine", brand: "Franck Boclet",
+        img: "img/07-cocaine.jpg", cat: "🙀",
+        tags: ["табак", "карамель", "тубероза"],
+        short: "Табак, карамель и тубероза. Провокация для новогоднего стола.",
+        full: "Табачно-карамельный, с горьким апельсином и туберозой. Для тех, кто в прошлый раз оценил Stercus и Baraonda и попросил ещё. Название громкое, характер — ещё громче."
+      },
+      {
+        n: "08", name: "Oud For Greatness", brand: "Initio Parfums Privés",
+        img: "img/08-oud-for-greatness.jpg", cat: "🐈",
+        tags: ["уд", "лаванда", "специи"],
+        short: "Камин, дерево, специи. Бархат и кресло.",
+        full: "Дымный агар, лаванда и специи. Аромат, после которого хочется надеть бархат и сесть в кресло с видом на ёлку. Солидно, тепло и немного по-королевски."
+      },
+      {
+        n: "09", name: "Lira", brand: "Xerjoff Casamorati 1888",
+        img: "img/09-lira.jpg", cat: "😻",
+        tags: ["карамель", "ваниль", "бергамот"],
+        short: "Карамельная конфета на ёлке. Не надо разворачивать.",
+        full: "Карамель, ваниль и бергамот. Съедобная новогодняя игрушка, только не нужно разворачивать. Сладко, но с итальянским характером — как и положено Lira."
+      },
+      {
+        n: "10", name: "Chocolate Greedy", brand: "Montale",
+        img: "img/10-chocolate-greedy.jpg", cat: "🐱",
+        tags: ["шоколад", "кофе", "ваниль"],
+        short: "Горячий шоколад, только без кружки.",
+        full: "Шоколад, кофе и щепотка цитруса. Тот самый горячий шоколад, но не из прошлогодней чашки. Для тех, кто считает, что десерт — это полноценный аромат."
+      },
+      {
+        n: "11", name: "Divine Vanille", brand: "Essential Parfums",
+        img: "img/11-divine-vanille.png", cat: "🐾",
+        tags: ["ваниль", "бальзам", "дерево"],
+        short: "Ваниль, укутанная в одеяло.",
+        full: "Пряная ваниль, бальзам и дерево. Самый уютный плед в парфюмерном шкафу. Не приторно, не громко — просто тепло, которое хочется носить с собой."
+      },
+      {
+        n: "12", name: "Shalimar", brand: "Guerlain",
+        img: "img/12-shalimar.jpg", cat: "😺",
+        tags: ["ирис", "ваниль", "бергамот"],
+        short: "Ретро-бал 1925 года: ирис, ваниль, бергамот.",
+        full: "Классика 1925 года: ирис, ваниль и бергамот. Для полуночного бала и файла с гирляндой. Аромат, который видел больше Новых годов, чем мы все вместе взятые."
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalMedia = document.getElementById("modalMedia");
+    const modalNumber = document.getElementById("modalNumber");
+    const modalName = document.getElementById("modalName");
+    const modalBrand = document.getElementById("modalBrand");
+    const modalTags = document.getElementById("modalTags");
+    const modalShort = document.getElementById("modalShort");
+    const modalFull = document.getElementById("modalFull");
+    const modalClose = document.getElementById("modalClose");
+    const openAllBtn = document.getElementById("openAll");
+    let currentIndex = 0;
+    let lastTrigger = null;
+
+    const cardMarkup = (item, index) => `
+      <article class="door-card reveal" data-index="${index}">
+        <button class="door-toggle" type="button" aria-expanded="false" aria-label="Открыть аромат ${item.n} — ${item.name}">
+          <span class="door-inner">
+            <span class="door-face door-front">
+              <span class="small-num">окошко ${item.n}</span>
+              <span class="door-number">${item.n}</span>
+              <span class="cat" aria-hidden="true">${item.cat}</span>
+              <span class="open-hint">открыть</span>
+            </span>
+            <span class="door-face door-back">
+              <img src="${item.img}" alt="${item.brand} ${item.name}" loading="lazy" />
+              <span class="bottle-mark" aria-hidden="true">✦</span>
+            </span>
+          </span>
+        </button>
+        <div class="door-body">
+          <h3>${item.name}</h3>
+          <div class="door-brand">${item.brand}</div>
+          <p class="door-short">${item.short}</p>
+          <button class="door-link" type="button" data-open="${index}">История</button>
+        </div>
+      </article>
+    `;
+
+    grid.innerHTML = items.map(cardMarkup).join("");
+
+    const cards = [...grid.querySelectorAll(".door-card")];
+
+    cards.forEach((card) => {
+      const toggle = card.querySelector(".door-toggle");
+      toggle.addEventListener("click", () => {
+        card.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", card.classList.contains("is-open"));
+      });
+      const img = card.querySelector("img");
+      img.addEventListener("error", () => {
+        card.querySelector(".door-back").classList.add("no-img");
+      });
+    });
+
+    document.querySelectorAll("[data-open]").forEach((btn) => {
+      btn.addEventListener("click", () => openModal(Number(btn.dataset.open), btn));
+    });
+
+    function openModal(index, trigger) {
+      if (!modal.classList.contains("is-open")) {
+        lastTrigger = trigger || document.activeElement;
+      }
+      currentIndex = (index + items.length) % items.length;
+      const item = items[currentIndex];
+      modalNumber.textContent = item.n;
+      modalName.textContent = item.name;
+      modalBrand.textContent = item.brand;
+      modalShort.textContent = item.short;
+      modalFull.textContent = item.full;
+      modalTags.innerHTML = item.tags.map((t) => `<span>${t}</span>`).join("");
+      modalImg.src = item.img;
+      modalImg.alt = `${item.brand} ${item.name}`;
+      modalMedia.classList.remove("no-img");
+      modalImg.onerror = () => modalMedia.classList.add("no-img");
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      setTimeout(() => {
+        if (modal.classList.contains("is-open")) modalClose.focus({ preventScroll: true });
+      }, 80);
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus({ preventScroll: true });
+        lastTrigger = null;
+      }
+    }
+
+    function showNext(delta) {
+      openModal(currentIndex + delta);
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.querySelector("[data-close]").addEventListener("click", closeModal);
+    document.getElementById("modalPrev").addEventListener("click", () => showNext(-1));
+    document.getElementById("modalNext").addEventListener("click", () => showNext(1));
+
+    document.addEventListener("keydown", (event) => {
+      if (!modal.classList.contains("is-open")) return;
+      if (event.key === "Escape") closeModal();
+      if (event.key === "ArrowLeft") showNext(-1);
+      if (event.key === "ArrowRight") showNext(1);
+      if (event.key === "Tab") {
+        const focusables = [...modal.querySelectorAll("button:not([disabled])")]
+          .filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    openAllBtn.addEventListener("click", () => {
+      const shouldOpen = cards.some((card) => !card.classList.contains("is-open"));
+      cards.forEach((card, i) => {
+        setTimeout(() => {
+          card.classList.toggle("is-open", shouldOpen);
+          card.querySelector(".door-toggle").setAttribute("aria-expanded", shouldOpen);
+        }, i * 55);
+      });
+      openAllBtn.textContent = shouldOpen ? "Закрыть все" : "Открыть все";
+    });
+
+    // Snow
+    const snow = document.getElementById("snow");
+    const snowToggle = document.getElementById("snowToggle");
+    let snowOn = true;
+
+    function makeSnow() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const flakes = ["✦", "✧", "·", "❄", "✶"];
+      const count = window.innerWidth < 700 ? 34 : 64;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${4 + Math.random() * 12}px`;
+        flake.style.opacity = `${0.25 + Math.random() * 0.6}`;
+        flake.style.animationDuration = `${9 + Math.random() * 15}s`;
+        flake.style.animationDelay = `${-Math.random() * 18}s`;
+        flake.style.setProperty("--drift", `${-60 + Math.random() * 120}px`);
+        snow.appendChild(flake);
+      }
+    }
+
+    makeSnow();
+
+    snowToggle.addEventListener("click", () => {
+      snowOn = !snowOn;
+      snow.style.display = snowOn ? "" : "none";
+      snowToggle.setAttribute("aria-pressed", String(snowOn));
+      snowToggle.innerHTML = `<span class="dot"></span> ${snowOn ? "Снег" : "Без снега"}`;
+    });
+
+    // Reveal on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
